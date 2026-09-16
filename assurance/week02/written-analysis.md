@@ -3,7 +3,7 @@
 ## Reference
 
 - **Fork URL:** https://github.com/mejiaroo1/DevSecOps-Intro
-- **Commit hash — all forty characters:** COMMIT_HASH_PENDING
+- **Commit hash — all forty characters:** 46487e625c8f06c92a9c80218af1f657db8ddfe9
 - **Repository visibility:** Public
 - **Collaborators:** none
 - **Declared AI use:** an assistant helped draft file layout and wording from my Docker observations and Lab 1 notes; the mission sentence, the STRIDE ticks, and the confidence claims are based on the v20.0.0 run (register, search, open Apple Juice, login JSON, CSP curl) and are not copied from the print example
