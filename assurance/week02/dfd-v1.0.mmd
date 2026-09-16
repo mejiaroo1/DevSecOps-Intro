@@ -1,0 +1,20 @@
+flowchart LR
+subgraph Z0["User's browser"]
+NCustomer["Customer"]
+end
+subgraph Z1["Application server"]
+NStorefront(("Storefront"))
+NLoginservice(("Login service"))
+end
+subgraph Z2["Data store"]
+NSQLite[("SQLite catalog")]
+NUploadedfiles[("Uploaded files")]
+end
+NCustomer -. "email address and password" .-> NLoginservice
+NLoginservice -. "JWT in the JSON body" .-> NCustomer
+NCustomer -. "search terms, product id, basket line items" .-> NStorefront
+NStorefront -. "product names, prices, and review text" .-> NCustomer
+NStorefront -. "product, account, and order records" .-> NSQLite
+NCustomer -. "profile image file" .-> NStorefront
+NStorefront -. "image bytes written to disk" .-> NUploadedfiles
+%% dotted arrows cross a trust boundary; solid arrows stay inside one zone
