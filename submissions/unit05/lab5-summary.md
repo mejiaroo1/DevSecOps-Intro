@@ -101,5 +101,5 @@ Rules that still fire: **cross-site-scripting** (no honest YAML edit closes it, 
 - **Image pulls.** The Docker daemon's stored Docker Hub login is stale (Lab 4 finding ID-07). Juice Shop came through `mirror.gcr.io` and ZAP from `ghcr.io`. Threagile 0.9.1 was fetched anonymously through the registry API with digest and layer-hash checks, then loaded with `docker load`.
 - **Fourth enumeration source.** It is the `server.ts` source read, not a DevTools session.
 - **Diagram.** `architecture-v2.png` is rendered from `threat-model.json` by script. Re-export it from the Threat Dragon GUI if a GUI export is required.
-- **Submission layout.** Outputs are in this folder, not yet committed to `submissions/unit05/` on a `feature/lab5` branch of the course fork, and no PR is open. The hardened model, `threagile-model-secure.yaml`, is in `evidence/threagile/` and belongs at `labs/lab2/` in the fork.
+- **Submission layout.** Committed to `submissions/unit05/` on branch `feature/lab5` of `mejiaroo1/DevSecOps-Intro`, with the hardened model at `labs/lab2/threagile-model-secure.yaml`. The pull request is [mejiaroo1/DevSecOps-Intro#1](https://github.com/mejiaroo1/DevSecOps-Intro/pull/1).
 - **Labs 5.5 and 5.7 are not done**, for the reasons above.

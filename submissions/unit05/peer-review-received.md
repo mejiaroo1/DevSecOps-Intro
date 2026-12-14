@@ -8,11 +8,11 @@ Lab 5.7 needs a classmate, assigned in minutes 0–15 of the laboratory session,
 
 ## What happens when a partner is assigned
 
-1. Commit this folder to `submissions/unit05/` on branch `feature/lab5` of `mejiaroo1/DevSecOps-Intro`, open one pull request, and add the partner as a collaborator.
+1. The pull request is open: [mejiaroo1/DevSecOps-Intro#1](https://github.com/mejiaroo1/DevSecOps-Intro/pull/1). Add the partner as a collaborator: `gh api -X PUT repos/mejiaroo1/DevSecOps-Intro/collaborators/<partner-login>`.
 2. After the partner posts their findings, replace everything below the line with the verbatim export. Do not edit it.
 
 ```bash
-PR=<number>; REPO=mejiaroo1/DevSecOps-Intro; OUT=submissions/unit05/peer-review-received.md
+PR=1; REPO=mejiaroo1/DevSecOps-Intro; OUT=submissions/unit05/peer-review-received.md
 gh api repos/$REPO/pulls/$PR/comments --paginate \
   --jq '.[] | "### \(.user.login) on \(.path)\n\n\(.body)\n"' > $OUT
 gh api repos/$REPO/pulls/$PR/reviews --paginate \
