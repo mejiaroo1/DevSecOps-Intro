@@ -1,0 +1,56 @@
+diff --git a/threagile-model.yaml b/threagile-model-secure.yaml
+index 6d7ca4e..0bdbf76 100644
+--- a/threagile-model.yaml
++++ b/threagile-model-secure.yaml
+@@ -1,6 +1,6 @@
+ threagile_version: 1.0.0
+ 
+-title: OWASP Juice Shop Threat Model
++title: Juice Shop TM hardened
+ date: 2025-09-18
+ 
+ author:
+@@ -198,8 +198,8 @@ technical_assets:
+           - product-catalog
+       Direct to App (no proxy):
+         target: juice-shop
+-        description: "Direct browser access to app (HTTP on 3000)."
+-        protocol: http
++        description: "Direct browser access to app (HTTPS on 3000, Lab 5 hardened claim)."
++        protocol: https
+         authentication: session-id
+         authorization: enduser-identity-propagation
+         tags: ["direct"]
+@@ -243,10 +243,10 @@ technical_assets:
+     communication_links:
+       To App:
+         target: juice-shop
+-        description: "Proxy forwarding to app (HTTP on 3000 internally)."
+-        protocol: http
+-        authentication: none
+-        authorization: none
++        description: "Proxy forwarding to app (mTLS on 3000 internally, Lab 5 hardened claim)."
++        protocol: https
++        authentication: client-certificate
++        authorization: technical-user
+         tags: []
+         vpn: false
+         ip_filtered: false
+@@ -270,7 +270,7 @@ technical_assets:
+     tags: ["app", "nodejs"]
+     internet: false
+     machine: container
+-    encryption: none
++    encryption: transparent
+     owner: Lab Owner
+     confidentiality: internal
+     integrity: important
+@@ -316,7 +316,7 @@ technical_assets:
+     tags: ["storage", "volume"]
+     internet: false
+     machine: virtual
+-    encryption: none
++    encryption: transparent
+     owner: Lab Owner
+     confidentiality: internal
+     integrity: important

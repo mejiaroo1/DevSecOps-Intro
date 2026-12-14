@@ -1,0 +1,4 @@
+# I-5 accounting-role check, local container, 2026-12-13T23:06:14-05:00
+accountant (role=accounting): GET /rest/order-history/orders -> 200
+alice (role=customer): GET /rest/order-history/orders -> 403
+accountant: GET /api/Quantitys/1 (isAccounting + IpFilter allow 123.456.789) -> 403

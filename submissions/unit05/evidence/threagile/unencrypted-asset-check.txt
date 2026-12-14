@@ -1,0 +1,5 @@
+header: b'SQLite format 3'
+Users rows: 28
+row: (26, None, None)
+row: (27, 'alice.lab5@example.com', 'cf183489')
+row: (28, 'bob.lab5@example.com', 'cf183489')

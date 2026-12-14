@@ -1,0 +1,2350 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "CPS5981 Reference System",
+    "owner": "Oscar Mejia",
+    "description": "Reference system for CPS 5981 Unit 05 (GitHub to Azure App Service), with OWASP Juice Shop v20.5.0 standing in for the application. Revised with the Unit 2-4 changes and the Lab 5.3 entry points (F7-F10). Assumptions, each linked to the threat it creates if false: A-1 GitHub-hosted runners are ephemeral: nothing written by one job survives into the next. (if false: T-08) A-2 The payment API signs every webhook and validates its own callbacks. (if false: T-12) A-3 Oscar Mejia is the only admin on the GitHub account and on the Azure subscription. (if false: T-20) A-4 App Service pulls images by digest, never by a mutable tag. (if false: T-09) A-5 The app reaches Key Vault and Azure SQL only through its managed identity; no keys or passwords are in app settings. (if false: T-11, T-21) A-6 App Service is HTTPS-only and the only public listener is F1; /metrics and the file mounts are not exposed. (if false: T-14, T-15) A-7 Rulesets apply to admins because the bypass list is empty. (if false: T-02 (tested: N3b admin merge refused))",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [
+      {
+        "name": "Oscar Mejia"
+      }
+    ],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "architecture-v2",
+        "diagramType": "STRIDE",
+        "placeholder": "",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "description": "DFD with TB-1 internet (canvas edge), TB-2 GitHub organization, TB-3 Azure subscription, TB-4 App VNet, TB-5 artifact registry, TB-6 managed-identity scope, TB-7 external API.",
+        "cells": [
+          {
+            "position": {
+              "x": 220,
+              "y": 40
+            },
+            "size": {
+              "width": 360,
+              "height": 300
+            },
+            "attrs": {
+              "label": {
+                "text": "TB-2 GitHub organization (pipeline)"
+              },
+              "body": {
+                "stroke": "#e74c3c",
+                "strokeWidth": 3,
+                "strokeDasharray": "10 5"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "6d49f779-8ee2-548c-b607-f7eaccd9f4f6",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB-2 GitHub organization (pipeline)",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 650,
+              "y": 40
+            },
+            "size": {
+              "width": 660,
+              "height": 790
+            },
+            "attrs": {
+              "label": {
+                "text": "TB-3 Azure subscription (tenant: Kean student)"
+              },
+              "body": {
+                "stroke": "#e74c3c",
+                "strokeWidth": 3,
+                "strokeDasharray": "10 5"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "e99bfccb-ed68-5c1d-800f-85ad9465c296",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB-3 Azure subscription (tenant: Kean student)",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 680,
+              "y": 80
+            },
+            "size": {
+              "width": 220,
+              "height": 140
+            },
+            "attrs": {
+              "label": {
+                "text": "TB-5 Artifact registry"
+              },
+              "body": {
+                "stroke": "#e74c3c",
+                "strokeWidth": 3,
+                "strokeDasharray": "10 5"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "782e737c-8bc7-5cd1-b3f6-581946f0852d",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB-5 Artifact registry",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 680,
+              "y": 450
+            },
+            "size": {
+              "width": 300,
+              "height": 360
+            },
+            "attrs": {
+              "label": {
+                "text": "TB-4 App VNet"
+              },
+              "body": {
+                "stroke": "#e74c3c",
+                "strokeWidth": 3,
+                "strokeDasharray": "10 5"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "534bcc95-7217-5467-b338-abbf53ae5a1e",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB-4 App VNet",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "attrs": {
+              "line": {
+                "targetMarker": "",
+                "sourceMarker": ""
+              }
+            },
+            "zIndex": 10,
+            "labels": [
+              "TB-6 Managed-identity scope"
+            ],
+            "connector": "smooth",
+            "id": "a1589535-3459-5506-9b85-68d5b75b5a79",
+            "source": {
+              "x": 1050,
+              "y": 290
+            },
+            "target": {
+              "x": 1050,
+              "y": 800
+            },
+            "vertices": [
+              {
+                "x": 1040,
+                "y": 540
+              }
+            ],
+            "data": {
+              "type": "tm.Boundary",
+              "name": "TB-6 Managed-identity scope",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "attrs": {
+              "line": {
+                "targetMarker": "",
+                "sourceMarker": ""
+              }
+            },
+            "zIndex": 10,
+            "labels": [
+              "TB-7 External API edge"
+            ],
+            "connector": "smooth",
+            "id": "186b1997-61f1-509a-bc44-1af30da72de0",
+            "source": {
+              "x": 1335,
+              "y": 360
+            },
+            "target": {
+              "x": 1335,
+              "y": 760
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Boundary",
+              "name": "TB-7 External API edge",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 600
+            },
+            "size": {
+              "width": 150,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Internet user"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": []
+            },
+            "id": "565d0ba4-cd61-5f06-9e58-331916c364c0",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Internet user",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 130
+            },
+            "size": {
+              "width": 150,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Developer\n(workstation)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 3,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": []
+            },
+            "id": "7e505198-d36a-5e6c-8945-d7957220c1d2",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Developer (workstation)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": true
+            }
+          },
+          {
+            "position": {
+              "x": 250,
+              "y": 80
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Repository\n(GitHub)"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 4,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": []
+            },
+            "id": "0053e5cf-55e5-51db-a9f3-516b8c051a90",
+            "data": {
+              "type": "tm.Store",
+              "name": "Repository (GitHub)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "ac25d98c-3e0e-55c1-8c32-21668161ca9e",
+                  "threatId": "ac25d98c-3e0e-55c1-8c32-21668161ca9e",
+                  "number": 20,
+                  "title": "T-20 A repository admin edits or disables protect-main and nobody notices (the residual risk of",
+                  "type": "Repudiation",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "",
+                  "description": "A repository admin edits or disables protect-main and nobody notices (the residual risk of T-02; Lab 4 memo: one person holds every role). Boundary: TB-2. Validation: Switch protect-main to Evaluate in a test window: the change must appear in the review within the month. Fails if it goes unrecorded. Evidence: None. Personal account: no organization audit-log stream. Status: Open / Oscar Mejia / due 2027-01-13.",
+                  "mitigation": "Monthly review of ruleset history and the account security log; second admin for any ruleset change"
+                }
+              ],
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": true,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 430,
+              "y": 190
+            },
+            "size": {
+              "width": 110,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "Actions workflow\n(build + push)"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": []
+            },
+            "id": "1fa45a07-bd57-5447-8f04-fe41b915dc36",
+            "data": {
+              "type": "tm.Process",
+              "name": "Actions workflow (build + push)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "08fb4158-31b0-504b-acdd-27be2a5c15cd",
+                  "threatId": "08fb4158-31b0-504b-acdd-27be2a5c15cd",
+                  "number": 8,
+                  "title": "T-08 A pull-request workflow or a compromised third-party action uses the job token to write to",
+                  "type": "Elevation of privilege",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "",
+                  "description": "A pull-request workflow or a compromised third-party action uses the job token to write to the repository or reach Azure. Boundary: TB-2. Validation: In a PR job, `gh api -X PUT repos/.../contents/probe.txt` with GITHUB_TOKEN must return 403. Fails if the file is created. Evidence: Partial: evidence/T-02/test-workflow.yml declares contents: read; actions are tag-pinned (@v4), not SHA-pinned. Status: Open, partly mitigated / Oscar Mejia / due 2027-02-15.",
+                  "mitigation": "Workflow-level `permissions: contents: read`; repo default token = read (Lab 4 ID-02); pin actions to commit SHA (not done yet)"
+                }
+              ],
+              "privilegeLevel": "GITHUB_TOKEN contents:read + Azure OIDC token",
+              "isWebApplication": false
+            }
+          },
+          {
+            "position": {
+              "x": 700,
+              "y": 120
+            },
+            "size": {
+              "width": 170,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Container registry\n(ACR)"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 6,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": []
+            },
+            "id": "d9c1ecf6-1d27-5b81-9a71-f0ec58f61185",
+            "data": {
+              "type": "tm.Store",
+              "name": "Container registry (ACR)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": true,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 740,
+              "y": 520
+            },
+            "size": {
+              "width": 130,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "App Service\n(Juice Shop v20.5.0)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 7,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": []
+            },
+            "id": "cf75774b-2914-5313-a11d-f06fb7723bdc",
+            "data": {
+              "type": "tm.Process",
+              "name": "App Service (Juice Shop v20.5.0)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "privilegeLevel": "user-assigned managed identity",
+              "isWebApplication": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": true
+            }
+          },
+          {
+            "position": {
+              "x": 700,
+              "y": 720
+            },
+            "size": {
+              "width": 180,
+              "height": 66
+            },
+            "attrs": {
+              "text": {
+                "text": "App file system\n(ftp, logs, keys)"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 8,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": []
+            },
+            "id": "98236a7c-9a30-576b-afc9-d2a310f89958",
+            "data": {
+              "type": "tm.Store",
+              "name": "App file system (ftp, logs, keys)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "isALog": true,
+              "storesCredentials": true,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 1110,
+              "y": 330
+            },
+            "size": {
+              "width": 150,
+              "height": 64
+            },
+            "attrs": {
+              "text": {
+                "text": "Key Vault"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 9,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": []
+            },
+            "id": "fd345263-96a5-5a43-9c2c-85c13a487693",
+            "data": {
+              "type": "tm.Store",
+              "name": "Key Vault",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "isALog": false,
+              "storesCredentials": true,
+              "isEncrypted": true,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 1110,
+              "y": 470
+            },
+            "size": {
+              "width": 150,
+              "height": 64
+            },
+            "attrs": {
+              "text": {
+                "text": "Azure SQL"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 10,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": []
+            },
+            "id": "a6400835-73f1-52c7-a684-5df85d869f1a",
+            "data": {
+              "type": "tm.Store",
+              "name": "Azure SQL",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "isALog": false,
+              "storesCredentials": true,
+              "isEncrypted": true,
+              "isSigned": false,
+              "storesInventory": true
+            }
+          },
+          {
+            "position": {
+              "x": 1110,
+              "y": 610
+            },
+            "size": {
+              "width": 150,
+              "height": 66
+            },
+            "attrs": {
+              "text": {
+                "text": "Security log\n(Log Analytics)"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 11,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": []
+            },
+            "id": "cc3d4f60-0dd0-571c-aa52-813f3f0df585",
+            "data": {
+              "type": "tm.Store",
+              "name": "Security log (Log Analytics)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "isALog": true,
+              "storesCredentials": false,
+              "isEncrypted": true,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 1370,
+              "y": 520
+            },
+            "size": {
+              "width": 150,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Payment API\n(external)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 12,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": []
+            },
+            "id": "6d7d30bc-a238-52cb-a56d-cb8085cf5e4b",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Payment API (external)",
+              "description": "",
+              "outOfScope": true,
+              "reasonOutOfScope": "Third-party service; only the F6 crossing and the data we accept from it are in scope.",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": ""
+              }
+            },
+            "zIndex": 13,
+            "connector": "smooth",
+            "labels": [
+              "F1 HTTPS requests (all untrusted input)"
+            ],
+            "id": "f657ae52-5340-502c-a5c3-bb7c81c8efe9",
+            "source": {
+              "cell": "565d0ba4-cd61-5f06-9e58-331916c364c0"
+            },
+            "target": {
+              "cell": "cf75774b-2914-5313-a11d-f06fb7723bdc"
+            },
+            "vertices": [
+              {
+                "x": 460,
+                "y": 600
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "F1 HTTPS requests (all untrusted input)",
+              "description": "Crosses: TB-1 -> TB-4",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "6fb03859-31f4-551d-bfc1-72dbf9861571",
+                  "threatId": "6fb03859-31f4-551d-bfc1-72dbf9861571",
+                  "number": 1,
+                  "title": "T-01 A signed-in customer reads another customer's basket: GET /rest/basket/:id is behind isAut",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "",
+                  "description": "A signed-in customer reads another customer's basket: GET /rest/basket/:id is behind isAuthorized() (identity) but nothing compares the basket owner with the caller. Boundary: TB-1 -> TB-4. Validation: Alice's token on GET /rest/basket/{Bob's bid} must return 403/404. Fails if it returns 200 with Bob's UserId. Evidence: evidence/I-1/basket-idor-transcript.txt (200, UserId 28, Banana Juice x2). Status: Open, violated 2026-12-13 / Oscar Mejia / due 2027-01-31.",
+                  "mitigation": "Entitlement comparison inside the central middleware; no route may be registered outside it (ADR-011)"
+                },
+                {
+                  "id": "c8540009-8b11-57a6-b09e-1dada8f0d9c8",
+                  "threatId": "c8540009-8b11-57a6-b09e-1dada8f0d9c8",
+                  "number": 3,
+                  "title": "T-03 Credential guessing / stuffing against POST /rest/user/login (Lab 2 case 2); the only rate",
+                  "type": "Spoofing",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "",
+                  "description": "Credential guessing / stuffing against POST /rest/user/login (Lab 2 case 2); the only rateLimit in server.ts guards /rest/user/reset-password (line 373). Boundary: TB-1 -> TB-4. Validation: Attempt 11 inside 5 min, sent with the correct password, must return 429. Fails if it returns 200 and a token. Evidence: None yet. Source read: evidence/attack-surface/source-version.txt + server.ts:373. Status: Open / Oscar Mejia / due 2027-01-31.",
+                  "mitigation": "Per-account + per-IP throttle at the login choke point (Lab 3 REQ-005); MFA for staff roles. No ADR yet"
+                },
+                {
+                  "id": "ca65b29d-e29a-5a89-8e4d-e72c4a1030d9",
+                  "threatId": "ca65b29d-e29a-5a89-8e4d-e72c4a1030d9",
+                  "number": 5,
+                  "title": "T-05 Search flooding on GET /rest/products/search exhausts the single App Service instance (Lab",
+                  "type": "Denial of service",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "",
+                  "description": "Search flooding on GET /rest/products/search exhausts the single App Service instance (Lab 2 case 5). Boundary: TB-1 -> TB-4. Validation: 100 searches in 10 s from one client must start returning 429. Fails if all return 200. Evidence: None. Not load-tested: passive scope only in this unit. Status: Open / Oscar Mejia / due 2027-02-15.",
+                  "mitigation": "Per-client rate limit at the edge (Front Door / App Service access restrictions) (Lab 3 REQ-024)"
+                },
+                {
+                  "id": "6908bceb-82a6-5dbb-8d81-70424535b586",
+                  "threatId": "6908bceb-82a6-5dbb-8d81-70424535b586",
+                  "number": 6,
+                  "title": "T-06 A customer-role token lists every user (GET /api/Users) and reads admin page data (GET /re",
+                  "type": "Elevation of privilege",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "",
+                  "description": "A customer-role token lists every user (GET /api/Users) and reads admin page data (GET /rest/user/authentication-details): both sit behind identity-only isAuthorized(). Boundary: TB-1 -> TB-4. Validation: Alice's token on GET /api/Users must return 403. Fails if 200. Evidence: evidence/I-4/customer-token-probe.tsv (both 200). Status: Open, violated 2026-12-13 / Oscar Mejia / due 2027-01-31.",
+                  "mitigation": "Role and entitlement check in the same central middleware as T-01 (ADR-011); Lab 3 REQ-023"
+                },
+                {
+                  "id": "486f3556-0d5a-53b1-bad8-aa79b36aca86",
+                  "threatId": "486f3556-0d5a-53b1-bad8-aa79b36aca86",
+                  "number": 18,
+                  "title": "T-18 Access-Control-Allow-Origin: * lets any web origin read unauthenticated API responses in a",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Low",
+                  "score": "",
+                  "description": "Access-Control-Allow-Origin: * lets any web origin read unauthenticated API responses in a victim's browser (Lab 2 memo, Lab 3 REQ-025). Boundary: TB-4 -> TB-1. Validation: ZAP rule 10098 must not fire on the next baseline. Fails if it does. Evidence: evidence/zap/baseline.json (10098 x5). Status: Open / Oscar Mejia / due 2027-01-31.",
+                  "mitigation": "Origin allowlist in CORS configuration"
+                },
+                {
+                  "id": "edfb3a9c-b549-54a5-88fb-5e6b9ec371a1",
+                  "threatId": "edfb3a9c-b549-54a5-88fb-5e6b9ec371a1",
+                  "number": 19,
+                  "title": "T-19 POST /api/Users accepts an empty JSON body and creates an account record with no email or ",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "",
+                  "description": "POST /api/Users accepts an empty JSON body and creates an account record with no email or password checks. Boundary: TB-1 -> TB-3. Validation: POST /api/Users with {} must return 400. Fails on 201. Evidence: evidence/attack-surface/unauth-status.tsv (POST /api/Users 201); evidence/threagile/unencrypted-asset-check.txt (user 26: email NULL, password NULL). Status: Open, violated 2026-12-13 / Oscar Mejia / due 2027-01-31.",
+                  "mitigation": "Schema validation at the API choke point (Lab 3 REQ-006/007)"
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": ""
+              }
+            },
+            "zIndex": 14,
+            "connector": "smooth",
+            "labels": [
+              "F2 git push (HTTPS/SSH)"
+            ],
+            "id": "338cd332-07e4-53bc-a495-52ce9effcbf5",
+            "source": {
+              "cell": "7e505198-d36a-5e6c-8945-d7957220c1d2"
+            },
+            "target": {
+              "cell": "0053e5cf-55e5-51db-a9f3-516b8c051a90"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "F2 git push (HTTPS/SSH)",
+              "description": "Crosses: workstation -> TB-2",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "b498c6b5-0694-5898-ad48-52c5a68bb205",
+                  "threatId": "b498c6b5-0694-5898-ad48-52c5a68bb205",
+                  "number": 2,
+                  "title": "T-02 Unreviewed or failing code reaches main and is then built and deployed by F3",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "score": "",
+                  "description": "Unreviewed or failing code reaches main and is then built and deployed by F3. Boundary: workstation -> TB-2. Validation: N1 direct push, N2 force push, N3 merge with failing check must each be refused citing the rule. Fails if any lands on main. Evidence: evidence/T-02/ (n1-n3-transcript.txt, T-02-effective-rules.json). Status: Validated 2026-12-13 / Oscar Mejia / review 2027-03-13.",
+                  "mitigation": "Ruleset protect-main: PR required, required check `test`, block force push, restrict deletion, empty bypass list (ADR-015)"
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": ""
+              }
+            },
+            "zIndex": 15,
+            "connector": "smooth",
+            "labels": [
+              "F2b checkout on push / PR"
+            ],
+            "id": "97787601-56ec-5e94-9d38-964131152834",
+            "source": {
+              "cell": "0053e5cf-55e5-51db-a9f3-516b8c051a90"
+            },
+            "target": {
+              "cell": "1fa45a07-bd57-5447-8f04-fe41b915dc36"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "F2b checkout on push / PR",
+              "description": "Crosses: inside TB-2",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": ""
+              }
+            },
+            "zIndex": 16,
+            "connector": "smooth",
+            "labels": [
+              "F3 OIDC + HTTPS push"
+            ],
+            "id": "2b3a4f68-32b6-5392-8cd1-31dd29ed0ace",
+            "source": {
+              "cell": "1fa45a07-bd57-5447-8f04-fe41b915dc36"
+            },
+            "target": {
+              "cell": "d9c1ecf6-1d27-5b81-9a71-f0ec58f61185"
+            },
+            "vertices": [
+              {
+                "x": 620,
+                "y": 170
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "F3 OIDC + HTTPS push",
+              "description": "Crosses: TB-2 -> TB-3/TB-5",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "973e02ce-3f24-5ade-af6c-7906f029f60a",
+                  "threatId": "973e02ce-3f24-5ade-af6c-7906f029f60a",
+                  "number": 7,
+                  "title": "T-07 A workflow on an untrusted branch obtains an Azure token and pushes a modified image that ",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "",
+                  "description": "A workflow on an untrusted branch obtains an Azure token and pushes a modified image that production then serves. Boundary: TB-2 -> TB-3. Validation: Run the token request from feature/x: must be blocked by environment rules; a job without `environment:` must fail AADSTS70021. Fails if either obtains a token. Evidence: None. Lab 5.5 (optional, Azure) not run. Status: Open / Oscar Mejia / due 2027-01-31.",
+                  "mitigation": "Federated credential subject pinned to repo:mejiaroo1/DevSecOps-Intro:environment:production; environment allows main only; AcrPush on one registry (ADR-014)"
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": ""
+              }
+            },
+            "zIndex": 17,
+            "connector": "smooth",
+            "labels": [
+              "F4 pull by digest (MI)"
+            ],
+            "id": "7a66e180-a162-5992-b857-5863d359cfa4",
+            "source": {
+              "cell": "d9c1ecf6-1d27-5b81-9a71-f0ec58f61185"
+            },
+            "target": {
+              "cell": "cf75774b-2914-5313-a11d-f06fb7723bdc"
+            },
+            "vertices": [
+              {
+                "x": 790,
+                "y": 360
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "F4 pull by digest (MI)",
+              "description": "Crosses: inside TB-3 (TB-5 -> TB-4)",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "6670fd70-6eb7-57c6-b1fb-41594c9f401f",
+                  "threatId": "6670fd70-6eb7-57c6-b1fb-41594c9f401f",
+                  "number": 9,
+                  "title": "T-09 A tag in the registry is overwritten; App Service pulls the mutable tag and runs an image ",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "",
+                  "description": "A tag in the registry is overwritten; App Service pulls the mutable tag and runs an image that main never built. Boundary: inside TB-3. Validation: Push a different image under the deployed tag; the running digest must not change. Fails if App Service restarts on the new digest. Evidence: None (no Azure). Lab 5.2: Threagile still raises container-baseimage-backdooring. Status: Open / Oscar Mejia / due 2027-01-31.",
+                  "mitigation": "Deploy by digest; tag lock (write-enabled=false) on release tags (ADR-014)"
+                },
+                {
+                  "id": "942b7173-c244-5384-b9c8-d304385cdbe9",
+                  "threatId": "942b7173-c244-5384-b9c8-d304385cdbe9",
+                  "number": 10,
+                  "title": "T-10 App Service authenticates to the registry with the ACR admin user and password, a copyable",
+                  "type": "Spoofing",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "",
+                  "description": "App Service authenticates to the registry with the ACR admin user and password, a copyable static credential, instead of its managed identity. Boundary: inside TB-3. Validation: `docker login` with the admin credential must fail; site config must show acrUseManagedIdentityCreds=true. Fails if the login works. Evidence: None (no Azure). Status: Open / Oscar Mejia / due 2027-01-31.",
+                  "mitigation": "ACR admin user disabled; AcrPull for the App Service managed identity only (ADR-014)"
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": ""
+              }
+            },
+            "zIndex": 18,
+            "connector": "smooth",
+            "labels": [
+              "F5a get secret (MI)"
+            ],
+            "id": "49b7e5d5-b0e2-5e2d-8853-ddf3b596225a",
+            "source": {
+              "cell": "cf75774b-2914-5313-a11d-f06fb7723bdc"
+            },
+            "target": {
+              "cell": "fd345263-96a5-5a43-9c2c-85c13a487693"
+            },
+            "vertices": [
+              {
+                "x": 980,
+                "y": 400
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "F5a get secret (MI)",
+              "description": "Crosses: TB-4 -> TB-3 (TB-6)",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "555c7394-afa4-5182-b56c-f398520f44fb",
+                  "threatId": "555c7394-afa4-5182-b56c-f398520f44fb",
+                  "number": 11,
+                  "title": "T-11 The app's managed identity can read every secret in the vault, so one app compromise discl",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "",
+                  "description": "The app's managed identity can read every secret in the vault, so one app compromise discloses all of them (the Lab 4 pod-mount finding, in Azure). Boundary: TB-4 -> TB-3. Validation: Using the app identity, read a secret outside its list: must return 403 Forbidden. Fails if the value comes back. Evidence: None (no Azure). Analogue proved in Lab 4 denied-action.md. Status: Open / Oscar Mejia / due 2027-02-15.",
+                  "mitigation": "Key Vault RBAC: Key Vault Secrets User on named secrets only; one vault per app"
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": ""
+              }
+            },
+            "zIndex": 19,
+            "connector": "smooth",
+            "labels": [
+              "F5b TDS/TLS query (MI)"
+            ],
+            "id": "ac8794a3-6fdd-5eef-8e97-d50859b3a25d",
+            "source": {
+              "cell": "cf75774b-2914-5313-a11d-f06fb7723bdc"
+            },
+            "target": {
+              "cell": "a6400835-73f1-52c7-a684-5df85d869f1a"
+            },
+            "vertices": [
+              {
+                "x": 1000,
+                "y": 520
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "F5b TDS/TLS query (MI)",
+              "description": "Crosses: TB-4 -> TB-3 (TB-6)",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "TDS/TLS",
+              "threats": [
+                {
+                  "id": "6ece0ebc-e6f8-5cd2-bde2-662642c341b2",
+                  "threatId": "6ece0ebc-e6f8-5cd2-bde2-662642c341b2",
+                  "number": 21,
+                  "title": "T-21 Azure SQL is reachable from the internet with SQL authentication, so a leaked connection s",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "",
+                  "description": "Azure SQL is reachable from the internet with SQL authentication, so a leaked connection string works from anywhere. Boundary: TB-4 -> TB-3. Validation: sqlcmd from a home IP must be refused before authentication. Fails if a login prompt or error 18456 appears. Evidence: None (no Azure). Status: Open / Oscar Mejia / due 2027-02-15.",
+                  "mitigation": "Entra-only auth with the managed identity; public network access disabled; private endpoint in the App VNet"
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": ""
+              }
+            },
+            "zIndex": 20,
+            "connector": "smooth",
+            "labels": [
+              "F6 HTTPS payment call"
+            ],
+            "id": "54126c8d-fa88-56cb-b0ff-391346161522",
+            "source": {
+              "cell": "cf75774b-2914-5313-a11d-f06fb7723bdc"
+            },
+            "target": {
+              "cell": "6d7d30bc-a238-52cb-a56d-cb8085cf5e4b"
+            },
+            "vertices": [
+              {
+                "x": 1100,
+                "y": 760
+              },
+              {
+                "x": 1300,
+                "y": 700
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "F6 HTTPS payment call",
+              "description": "Crosses: TB-3 -> external (TB-7)",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "00fdb3ce-98ad-5ed1-b7c6-75e18fe866de",
+                  "threatId": "00fdb3ce-98ad-5ed1-b7c6-75e18fe866de",
+                  "number": 13,
+                  "title": "T-13 Server-side fetch of a user-supplied URL (POST /profile/image/url) lets an attacker make A",
+                  "type": "Spoofing",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "",
+                  "description": "Server-side fetch of a user-supplied URL (POST /profile/image/url) lets an attacker make App Service call internal or impersonated endpoints (SSRF), the same egress path F6 uses. Boundary: TB-3 -> external. Validation: Submit http://169.254.169.254/metadata/instance as the image URL: must be refused. Fails if the server fetches it. Evidence: Endpoint exists: evidence/attack-surface/unauth-status.tsv (POST /profile/image/url 302). Fetch not tested. Status: Open / Oscar Mejia / due 2027-02-28.",
+                  "mitigation": "Egress allowlist: App Service outbound only to the payment API host (VNet integration + NSG)"
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": ""
+              }
+            },
+            "zIndex": 21,
+            "connector": "smooth",
+            "labels": [
+              "F6b webhook callback"
+            ],
+            "id": "b8cb0eca-fa01-55fe-bdff-c33273620aac",
+            "source": {
+              "cell": "6d7d30bc-a238-52cb-a56d-cb8085cf5e4b"
+            },
+            "target": {
+              "cell": "cf75774b-2914-5313-a11d-f06fb7723bdc"
+            },
+            "vertices": [
+              {
+                "x": 1330,
+                "y": 470
+              },
+              {
+                "x": 1000,
+                "y": 450
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "F6b webhook callback",
+              "description": "Crosses: external -> TB-4",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "8748220f-c5db-51a1-b357-b3fb7349cd08",
+                  "threatId": "8748220f-c5db-51a1-b357-b3fb7349cd08",
+                  "number": 12,
+                  "title": "T-12 A forged payment webhook (\"payment succeeded\") is trusted as internal and an order is fulf",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "",
+                  "description": "A forged payment webhook (\"payment succeeded\") is trusted as internal and an order is fulfilled unpaid. Boundary: external -> TB-4. Validation: Send an unsigned webhook: must return 401; replay a signed one older than 5 min: must return 401. Fails on any 2xx. Evidence: None. Juice Shop has no payment webhook (stand-in limit). Status: Open / Oscar Mejia / due 2027-02-28.",
+                  "mitigation": "HMAC signature + timestamp verification on the webhook route (ADR-016)"
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": ""
+              }
+            },
+            "zIndex": 22,
+            "connector": "smooth",
+            "labels": [
+              "F7 GET /metrics (no auth)"
+            ],
+            "id": "f0142223-1b58-58e2-98dc-8c498bc65450",
+            "source": {
+              "cell": "565d0ba4-cd61-5f06-9e58-331916c364c0"
+            },
+            "target": {
+              "cell": "cf75774b-2914-5313-a11d-f06fb7723bdc"
+            },
+            "vertices": [
+              {
+                "x": 420,
+                "y": 690
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "F7 GET /metrics (no auth)",
+              "description": "Crosses: TB-1 -> TB-4 (added 5.3)",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "threats": [
+                {
+                  "id": "2c5219c3-ae3c-5d87-9e0c-9ec53bd20cc3",
+                  "threatId": "2c5219c3-ae3c-5d87-9e0c-9ec53bd20cc3",
+                  "number": 14,
+                  "title": "T-14 GET /metrics returns Prometheus telemetry (process, request and upload counters) to anonym",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "",
+                  "description": "GET /metrics returns Prometheus telemetry (process, request and upload counters) to anonymous callers. Entry point missing from the 5.1 DFD. Boundary: TB-1 -> TB-4. Validation: Unauthenticated GET /metrics from TB-1 must return 404/401. Fails if 200. Evidence: evidence/attack-surface/unauth-status.tsv (/metrics 200). Status: Open / Oscar Mejia / due 2027-01-31.",
+                  "mitigation": "Reduce: serve /metrics on an internal listener only (ADR-018)"
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": ""
+              }
+            },
+            "zIndex": 23,
+            "connector": "smooth",
+            "labels": [
+              "F8 /ftp /encryptionkeys /support/logs"
+            ],
+            "id": "f7b42f9c-7cae-506a-a688-d4c01819ccd7",
+            "source": {
+              "cell": "565d0ba4-cd61-5f06-9e58-331916c364c0"
+            },
+            "target": {
+              "cell": "cf75774b-2914-5313-a11d-f06fb7723bdc"
+            },
+            "vertices": [
+              {
+                "x": 430,
+                "y": 760
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "F8 /ftp /encryptionkeys /support/logs",
+              "description": "Crosses: TB-1 -> TB-4 (added 5.3)",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "threats": [
+                {
+                  "id": "fe54e5b3-a6f4-5a1f-abc0-92263a3f149f",
+                  "threatId": "fe54e5b3-a6f4-5a1f-abc0-92263a3f149f",
+                  "number": 15,
+                  "title": "T-15 Directory listings of backups (/ftp/*.bak), key material (/encryptionkeys) and access logs",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "",
+                  "description": "Directory listings of backups (/ftp/*.bak), key material (/encryptionkeys) and access logs (/support/logs) are served to anonymous callers. Missing from the 5.1 DFD. Boundary: TB-1 -> TB-4. Validation: Unauthenticated GET /support/logs and /encryptionkeys must return 404. Fails if 200. Evidence: evidence/attack-surface/unauth-status.tsv (all 200); evidence/zap/baseline.json (/ftp/*.bak). Status: Open / Oscar Mejia / due 2027-01-31.",
+                  "mitigation": "Reduce: remove these three mounts from the public listener (ADR-018)"
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": ""
+              }
+            },
+            "zIndex": 24,
+            "connector": "smooth",
+            "labels": [
+              "F9 socket.io polling/websocket"
+            ],
+            "id": "221dbeaf-bd7f-518d-bc51-5af1c219b7b6",
+            "source": {
+              "cell": "565d0ba4-cd61-5f06-9e58-331916c364c0"
+            },
+            "target": {
+              "cell": "cf75774b-2914-5313-a11d-f06fb7723bdc"
+            },
+            "vertices": [
+              {
+                "x": 380,
+                "y": 520
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "F9 socket.io polling/websocket",
+              "description": "Crosses: TB-1 -> TB-4 (added 5.3)",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "WebSocket",
+              "threats": [
+                {
+                  "id": "7cd18e0d-8235-50eb-9de5-40f837493e36",
+                  "threatId": "7cd18e0d-8235-50eb-9de5-40f837493e36",
+                  "number": 16,
+                  "title": "T-16 socket.io accepts unauthenticated polling sessions; one client can hold many sessions open",
+                  "type": "Denial of service",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Low",
+                  "score": "",
+                  "description": "socket.io accepts unauthenticated polling sessions; one client can hold many sessions open. Missing from the 5.1 DFD. Boundary: TB-1 -> TB-4. Validation: Open 500 polling sessions from one IP: later ones must be refused. Fails if all return 200. Evidence: Session opened without auth: evidence/attack-surface/unauth-status.tsv (socket.io 200). Exhaustion not tested. Status: Open / Oscar Mejia / due 2027-02-28.",
+                  "mitigation": "Per-IP connection cap at the edge; require a token on the handshake"
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": ""
+              }
+            },
+            "zIndex": 25,
+            "connector": "smooth",
+            "labels": [
+              "F10 /b2b/v2/orders"
+            ],
+            "id": "b44357af-564c-5828-a8bb-e382dd7a8fb6",
+            "source": {
+              "cell": "565d0ba4-cd61-5f06-9e58-331916c364c0"
+            },
+            "target": {
+              "cell": "cf75774b-2914-5313-a11d-f06fb7723bdc"
+            },
+            "vertices": [
+              {
+                "x": 330,
+                "y": 830
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "F10 /b2b/v2/orders",
+              "description": "Crosses: TB-1 -> TB-4 (added 5.3)",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "threats": [
+                {
+                  "id": "dc589c4d-c75b-5d43-aba6-cf9727793ea1",
+                  "threatId": "dc589c4d-c75b-5d43-aba6-cf9727793ea1",
+                  "number": 17,
+                  "title": "T-17 /b2b/v2 is guarded only by an isAuthorized() prefix, so any customer token can place B2B o",
+                  "type": "Elevation of privilege",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "",
+                  "description": "/b2b/v2 is guarded only by an isAuthorized() prefix, so any customer token can place B2B orders. Missing from the 5.1 DFD. Boundary: TB-1 -> TB-4. Validation: Alice's token on POST /b2b/v2/orders must return 403. Fails on 2xx. Evidence: Choke point holds without a token: unauth-status.tsv (POST 401). Customer-token test not run. Status: Open / Oscar Mejia / due 2027-01-31.",
+                  "mitigation": "B2B role check in the central middleware (ADR-011)"
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": ""
+              }
+            },
+            "zIndex": 26,
+            "connector": "smooth",
+            "labels": [
+              "F11 file read/write"
+            ],
+            "id": "1967345c-7aa5-57e8-9fd1-3d3564d7c0cc",
+            "source": {
+              "cell": "cf75774b-2914-5313-a11d-f06fb7723bdc"
+            },
+            "target": {
+              "cell": "98236a7c-9a30-576b-afc9-d2a310f89958"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "F11 file read/write",
+              "description": "Crosses: inside TB-4",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "file",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": ""
+              }
+            },
+            "zIndex": 27,
+            "connector": "smooth",
+            "labels": [
+              "F12 audit events (Lab 3 TB-4)"
+            ],
+            "id": "ede60c22-f1e9-560b-877b-fd02057c711e",
+            "source": {
+              "cell": "cf75774b-2914-5313-a11d-f06fb7723bdc"
+            },
+            "target": {
+              "cell": "cc3d4f60-0dd0-571c-aa52-813f3f0df585"
+            },
+            "vertices": [
+              {
+                "x": 1000,
+                "y": 650
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "F12 audit events (Lab 3 TB-4)",
+              "description": "Crosses: TB-4 -> TB-3 (TB-6)",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "dd380b53-3c61-56e4-b8ff-ab0726125153",
+                  "threatId": "dd380b53-3c61-56e4-b8ff-ab0726125153",
+                  "number": 4,
+                  "title": "T-04 A customer disputes an order or refund and no log can join the order to the sign-in that p",
+                  "type": "Repudiation",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "",
+                  "description": "A customer disputes an order or refund and no log can join the order to the sign-in that placed it (Lab 2 case 6). Today the only log is morgan's access log on the app's own disk. Boundary: TB-4 -> TB-3. Validation: TC-LOG-02: place a test order; fails if no event carries order id + user id + token iat within 5 s. Evidence: None for the sink (no Azure). The current log is world-readable: evidence/attack-surface/unauth-status.tsv (/support/logs 200). Status: Open / Oscar Mejia / due 2027-02-15.",
+                  "mitigation": "Structured sign-in and order events shipped to Log Analytics; app identity may append, not delete (Lab 3 REQ-019/020/022)"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "Pending (Lab 5.7 partner not assigned)",
+    "threatTop": 21
+  }
+}

@@ -1,0 +1,16 @@
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail when a FAIL marker file is present
+        run: |
+          if [ -f FAIL ]; then echo "FAIL marker present: check fails on purpose"; exit 1; fi
+          echo "no FAIL marker: check passes"
