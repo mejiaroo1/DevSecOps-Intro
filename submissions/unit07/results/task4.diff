@@ -1,0 +1,20 @@
+diff --git a/labs/unit07/edge/nginx.conf b/labs/unit07/edge/nginx.conf
+index d7f85fc..be2e645 100644
+--- a/labs/unit07/edge/nginx.conf
++++ b/labs/unit07/edge/nginx.conf
+@@ -34,6 +34,15 @@ http {
+       proxy_read_timeout      10s;
+     }
+ 
++    # Task 4 · degradation decision: the anonymous storefront's catalogue reads do not need the
++    # identity provider. They are served without /_auth (fail open), for GET/HEAD only; any other
++    # method on these paths is refused at the edge. Every other /api and /rest call still fails closed.
++    # Regex locations win over the /api/ and /rest/ prefixes below.
++    location ~ ^/(api/Products|api/Quantitys|rest/products/search|rest/languages|rest/admin/application-(configuration|version))(/|$) {
++      limit_except GET { deny all; }
++      proxy_pass http://juice;
++    }
++
+     location /api/  { auth_request /_auth; proxy_pass http://juice; }
+     location /rest/ { auth_request /_auth; proxy_pass http://juice; }
+ 

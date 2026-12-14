@@ -1,0 +1,10 @@
+# docker ps -a (names of containers outside project u07 replaced; their status is unchanged)
+u07-edge-1 Up 17 minutes
+u07-juice-a-1 Up 13 minutes
+u07-idp-1 Up 10 minutes
+u07-juice-b-1 Up 17 minutes
+non-u07-container-1 Up About an hour
+non-u07-container-2 Exited (0) 2 years ago
+non-u07-container-3 Up About an hour (healthy)
+non-u07-container-4 Exited (137) 2 years ago
+non-u07-container-5 Exited (137) 2 years ago

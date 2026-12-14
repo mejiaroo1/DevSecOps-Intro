@@ -1,0 +1,15 @@
+screenshot ../../submissions/unit07/results/longpoll-control-browser.png taken 2026-12-14T05:15:24.897Z after 45.8s
+  200 0.01s GET /rest/continue-code
+  200 0.08s GET /rest/admin/application-configuration
+  200 0.10s GET /rest/admin/application-configuration
+  200 0.10s GET /rest/admin/application-configuration
+  200 0.10s GET /rest/admin/application-configuration
+  200 0.10s GET /rest/admin/application-configuration
+  200 0.10s GET /rest/admin/application-version
+  200 0.10s GET /rest/admin/application-version
+  200 0.12s GET /rest/admin/application-configuration
+  200 0.14s GET /api/Challenges/?name=Score%20Board
+  200 0.14s GET /api/Quantitys/
+  200 0.14s GET /rest/languages
+  200 0.16s GET /rest/products/search?q=
+  200 0.17s GET /api/Challenges/?name=Score%20Board
