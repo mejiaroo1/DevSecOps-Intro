@@ -1,0 +1,13 @@
+screenshot ../../submissions/unit07/results/E2-browser.png taken 2026-12-14T05:04:21.341Z after 15.7s
+  500 1.97s GET /api/Challenges/?name=Score%20Board
+  500 1.97s GET /rest/admin/application-configuration
+  500 1.97s GET /rest/admin/application-version
+  500 1.98s GET /rest/languages
+  500 2.00s GET /api/Quantitys/
+  500 2.00s GET /rest/products/search?q=
+  500 3.97s GET /api/Challenges/?name=Score%20Board
+  500 3.97s GET /rest/admin/application-configuration
+  500 3.97s GET /rest/admin/application-version
+  500 5.98s GET /rest/admin/application-configuration
+  500 7.98s GET /rest/admin/application-configuration
+  500 9.98s GET /rest/admin/application-configuration

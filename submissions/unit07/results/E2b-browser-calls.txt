@@ -1,0 +1,14 @@
+screenshot ../../submissions/unit07/results/E2b-browser.png taken 2026-12-14T05:12:36.185Z after 25.8s
+  200 0.02s GET /rest/admin/application-configuration
+  200 0.10s GET /rest/admin/application-configuration
+  200 0.10s GET /rest/admin/application-configuration
+  200 0.10s GET /rest/admin/application-configuration
+  200 0.10s GET /rest/admin/application-configuration
+  200 0.10s GET /rest/admin/application-version
+  200 0.10s GET /rest/admin/application-version
+  200 0.11s GET /rest/admin/application-configuration
+  200 0.12s GET /rest/products/search?q=
+  200 0.15s GET /rest/languages
+  200 0.19s GET /api/Quantitys/
+  500 19.97s GET /api/Challenges/?name=Score%20Board
+  500 9.96s GET /api/Challenges/?name=Score%20Board

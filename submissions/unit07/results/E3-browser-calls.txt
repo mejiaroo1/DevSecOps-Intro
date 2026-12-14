@@ -1,0 +1,10 @@
+screenshot ../../submissions/unit07/results/E3-browser.png taken 2026-12-14T05:07:05.815Z after 25.6s
+  500 10.01s GET /api/Quantitys/
+  500 10.01s GET /rest/products/search?q=
+  500 19.98s GET /rest/admin/application-configuration
+  500 19.98s GET /rest/admin/application-version
+  500 19.99s GET /api/Challenges/?name=Score%20Board
+  500 9.97s GET /api/Challenges/?name=Score%20Board
+  500 9.97s GET /rest/admin/application-configuration
+  500 9.97s GET /rest/admin/application-version
+  500 9.97s GET /rest/languages

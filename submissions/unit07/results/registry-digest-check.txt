@@ -1,0 +1,25 @@
+Registry digest check, 2026-12-14T05:18:55Z to 05:21Z (UTC), anonymous queries to the public registry APIs
+Why: Docker Hub rejected this machine's stored login during `docker compose up`
+  ("Head https://registry-1.docker.io/v2/bkimminich/juice-shop/manifests/v20.0.0: unauthorized: incorrect username or password"),
+  so both images were pulled from mirror.gcr.io and tagged locally under the compose names (see images.txt).
+  This checks that what ran is what Docker Hub serves for the same tags.
+
+Top-level tag digests (Docker-Content-Digest of the multi-platform index)
+  bkimminich/juice-shop:v20.0.0  hub    = sha256:fd58bdc9745416afce8184ee0666278a436574633ea7880365153a63bfd418b0
+                                 mirror = sha256:fd58bdc9745416afce8184ee0666278a436574633ea7880365153a63bfd418b0   MATCH
+  library/nginx:stable-alpine    hub    = sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
+                                 mirror = sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849   MISMATCH
+
+nginx:stable-alpine per-platform entries (first 12 hex characters of each manifest digest)
+  linux/amd64    hub e34b30a4e365   mirror e34b30a4e365   same   <- the platform this lab ran on
+  linux/arm64v8  hub 5cb308c346c6   mirror 5cb308c346c6   same
+  linux/riscv64  hub 2aa76689147a   mirror 721174bbffe6   DIFFERENT (and its attestation: 1a1080bc52f3 vs 460d751e57df)
+  all other platforms and attestations                    same
+
+amd64 image config: NGINX_VERSION=1.30.9 PKG_RELEASE=1, created 2026-12-09T21:18:38Z on both registries;
+the running edge reports "nginx version: nginx/1.30.9".
+
+Conclusion: the images that ran are the ones Docker Hub serves for these tags on linux/amd64. The mutable tag
+nginx:stable-alpine resolves to different index digests on the two registries because one platform (riscv64)
+was rebuilt on Docker Hub and not yet on the mirror. A top-level digest comparison flags this; only a
+per-platform comparison shows it does not affect this host.
