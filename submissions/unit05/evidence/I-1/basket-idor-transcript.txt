@@ -1,0 +1,50 @@
+# Lab 5.6 Part B - basket entitlement test against local Juice Shop (http://127.0.0.1:3005, container 'juice')
+# started 2026-12-13T23:00:35-05:00
+$ curl -X POST http://127.0.0.1:3005/api/Users -d {"email": "alice.lab5@example.com", "password": "***", "passwordRepeat": "***", "securityQuestion": {"id": 1}, "securityAnswer": "alice"}
+HTTP 400
+  (already registered by the first run at 23:00:19; reusing the account)
+$ curl -X POST http://127.0.0.1:3005/rest/user/login -d {"email": "alice.lab5@example.com", "password": "***"}
+HTTP 200
+  alice: umail=alice.lab5@example.com bid=6 token=<redacted JWT, 733 chars>
+$ curl -X POST http://127.0.0.1:3005/api/Users -d {"email": "bob.lab5@example.com", "password": "***", "passwordRepeat": "***", "securityQuestion": {"id": 1}, "securityAnswer": "bob"}
+HTTP 400
+  (already registered by the first run at 23:00:19; reusing the account)
+$ curl -X POST http://127.0.0.1:3005/rest/user/login -d {"email": "bob.lab5@example.com", "password": "***"}
+HTTP 200
+  bob: umail=bob.lab5@example.com bid=7 token=<redacted JWT, 731 chars>
+
+## Setup: Bob puts product 6 in his own basket
+$ curl -X POST http://127.0.0.1:3005/api/BasketItems -d {"ProductId": 6, "BasketId": "7", "quantity": 2} -H "Authorization: Bearer $BOB_TOKEN"
+HTTP 500
+  <html>
+  <head>
+    <meta charset='utf-8'> 
+    <title>Error</title>
+    <style>* {
+  margin: 0;
+  padding: 0;
+  outline: 0;
+}
+
+body {
+  padding: 80px 100px;
+  font: 13px "Helvetica Neue", "Lucida Gra
+
+## Positive test: Alice reads her own basket 6 (expected 200)
+$ curl -X GET http://127.0.0.1:3005/rest/basket/6  -H "Authorization: Bearer $ALICE_TOKEN"
+HTTP 200
+  basket id=6 UserId=27 products=[]
+
+## Negative control: no token, Bob's basket 7 (expected 401)
+$ curl -X GET http://127.0.0.1:3005/rest/basket/7 
+HTTP 401
+  <html>   <head>     <meta charset='utf-8'>      <title>UnauthorizedError: No Authorization header was found</title>     <style>* {   margin: 0;   padding: 0;   
+
+## Entitlement test (I-1): Alice's token, Bob's basket 7 (invariant requires 403/404)
+$ curl -X GET http://127.0.0.1:3005/rest/basket/7  -H "Authorization: Bearer $ALICE_TOKEN"
+HTTP 200
+  basket id=7 UserId=28 products=[('Banana Juice (1000ml)', 2)]
+  Alice's own UserId from her JWT payload: 27
+
+RESULT: I-1 VIOLATED - Alice (bid 6) received HTTP 200 with basket 7 owned by UserId 28.
+# finished 2026-12-13T23:00:35-05:00

@@ -1,0 +1,4 @@
+# Lab 2 belief re-check: does the server ever set the JWT as a cookie? 2026-12-13T23:17:56-05:00
+## POST /rest/user/login response headers containing Set-Cookie:
+(none)
+## Next request, GET /rest/basket/6 with Bearer token: Set-Cookie headers:

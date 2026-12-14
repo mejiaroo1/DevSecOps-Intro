@@ -1,0 +1,11 @@
+# Unauthenticated GETs on finale auto-generated REST resources (server.ts:517-545), 2026-12-13T23:13:50.0642123-05:00
+method	status	path
+GET	200	/api/Hints
+GET	401	/api/Hints/1
+GET	200	/api/Quantitys
+GET	200	/api/Products/1
+GET	401	/api/SecurityQuestions/1
+GET	401	/api/PrivacyRequests
+GET	401	/api/Challenges/1
+GET	401	/api/Feedbacks/1
+GET	200	/api/Recycles/1

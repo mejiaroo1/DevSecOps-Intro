@@ -1,0 +1,14 @@
+# Authenticated probes as alice.lab5@example.com (role=customer), 2026-12-13T23:00:53-05:00
+method	status	path	central check in server.ts
+GET	403	/rest/order-history/orders	isAccounting (role=customer must be refused)
+PUT	403	/rest/order-history/1/delivery-status	isAccounting
+GET	401	/api/SecurityAnswers	denyAll
+POST	401	/api/Challenges	denyAll
+DELETE	401	/api/Products/1	denyAll
+GET	200	/api/Users	isAuthorized only (lists every user to any customer?)
+GET	200	/rest/user/authentication-details	isAuthorized only (admin page data)
+GET	200	/api/Complaints	isAuthorized only
+GET	200	/api/Cards	appendUserId (own cards)
+GET	200	/rest/wallet/balance	appendUserId (own wallet)
+GET	403	/api/Quantitys/1	isAccounting + IP allowlist
+GET	200	/b2b/v2/orders	isAuthorized prefix (no GET handler)

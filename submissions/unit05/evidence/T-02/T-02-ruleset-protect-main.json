@@ -1,0 +1,66 @@
+{
+  "id": 29449438,
+  "name": "protect-main",
+  "target": "branch",
+  "source_type": "Repository",
+  "source": "mejiaroo1/cps5981-lab5-rulesets",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": [
+        "~DEFAULT_BRANCH"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "deletion"
+    },
+    {
+      "type": "non_fast_forward"
+    },
+    {
+      "type": "pull_request",
+      "parameters": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": false,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": true,
+        "allowed_merge_methods": [
+          "merge",
+          "squash",
+          "rebase"
+        ]
+      }
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "test"
+          }
+        ]
+      }
+    }
+  ],
+  "node_id": "RRS_lACqUmVwb3NpdG9yec5ZJ_9-zgHBXN4",
+  "created_at": "2026-12-13T23:01:32.306-05:00",
+  "updated_at": "2026-12-13T23:01:32.340-05:00",
+  "bypass_actors": [],
+  "current_user_can_bypass": "never",
+  "_links": {
+    "self": {
+      "href": "https://api.github.com/repos/mejiaroo1/cps5981-lab5-rulesets/rulesets/29449438"
+    },
+    "html": {
+      "href": "https://github.com/mejiaroo1/cps5981-lab5-rulesets/rules/29449438"
+    }
+  }
+}
